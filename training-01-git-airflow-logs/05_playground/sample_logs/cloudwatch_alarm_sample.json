@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-10-15T04:20:00Z",
+  "source": "amazon_cloudwatch",
+  "account_tag": "avalon",
+  "env": "prd",
+  "status": "error",
+  "event_object": "Critical_EBSStorageUsage_80",
+  "title": "[Triggered] EBSストレージのひっ迫を検知(80%)[執務室]",
+  "detail": {
+    "alarmName": "avalon-prd-ebs-usage-high",
+    "stateValue": "ALARM",
+    "previousStateValue": "OK",
+    "region": "ap-northeast-1",
+    "instanceId": "i-0f91a82bc34d56e78",
+    "metricName": "disk_used_percent",
+    "currentValue": 84.3,
+    "threshold": 80.0
+  }
+}

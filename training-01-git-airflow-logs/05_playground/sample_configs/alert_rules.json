@@ -1,0 +1,7 @@
+{
+  "monitor_name": "共通ストレージひっ迫監視",
+  "target_tag": "account_tag:common",
+  "warning_threshold": 75,
+  "critical_threshold": 85,
+  "notify_to": "@slack-ops-common"
+}
