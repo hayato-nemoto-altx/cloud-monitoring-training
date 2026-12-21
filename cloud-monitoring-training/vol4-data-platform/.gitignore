@@ -1,0 +1,31 @@
+# Snowflake / SnowSQL RSA Private Keys & Configs (NEVER commit!)
+*.p8
+*.pem
+*.key
+*.pub
+snowsql_config
+.snowsql/
+.env
+.env.*
+!.env.example
+
+# Local Airflow runtime
+05_playground/airflow/logs/
+05_playground/airflow/airflow.db
+05_playground/airflow/airflow.cfg
+05_playground/airflow/webserver_config.py
+05_playground/airflow/standalone_admin_password.txt
+
+# Terraform & Offline SQLite DB
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.sqlite
+*.sqlite3
+tmp_out/
+
+# Python / OS
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
