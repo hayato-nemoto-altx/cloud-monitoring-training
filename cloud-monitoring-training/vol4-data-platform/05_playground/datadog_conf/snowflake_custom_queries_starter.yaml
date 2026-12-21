@@ -1,0 +1,24 @@
+# ⚠️ 第5コマ改修用スターター：実務でよくある設計ミスが3箇所含まれています！
+#   1. collection_interval が 30秒 と短すぎ、ウェアハウスが自動停止できずクレジットを浪費する
+#   2. SQLの1列目(TABLE_SCHEMA: 文字列)に対して columns の1番目が type: gauge になっており型エラーになる
+#   3. SQLは 4列 返しているのに columns に 3項目 しか定義されていない
+custom_queries:
+  - metric_prefix: snowflake.novamart
+    collection_interval: 30
+    query: |
+      SELECT
+        'MART' AS TABLE_SCHEMA,
+        'DAILY_SALES_SUMMARY' AS TABLE_NAME,
+        COALESCE(DATEDIFF('minute', MAX(UPDATED_AT), CURRENT_TIMESTAMP()), 99999) AS FRESHNESS_DELAY_MIN,
+        COUNT(*) AS RECORD_COUNT
+      FROM MART.DAILY_SALES_SUMMARY
+    columns:
+      - name: freshness.delay_minutes
+        type: gauge
+      - name: table_name
+        type: tag
+      - name: freshness.record_count
+        type: gauge
+    tags:
+      - env:prod
+      - dwh:novamart
