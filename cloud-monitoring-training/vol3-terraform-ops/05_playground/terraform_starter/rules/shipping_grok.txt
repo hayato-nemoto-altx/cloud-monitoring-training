@@ -1,0 +1,1 @@
+shipping_text_rule %{date("yyyy-MM-dd'T'HH:mm:ss'Z'"):timestamp} \[%{word:level}\] svc=%{notSpace:svc} env=%{word:env} host=%{notSpace:host} carrier=%{word:carrier} code=%{word:error_code} latency=%{integer:latency_ms}ms msg="%{data:msg}"

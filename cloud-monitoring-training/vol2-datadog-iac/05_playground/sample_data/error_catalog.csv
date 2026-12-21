@@ -1,0 +1,8 @@
+error_code,owner_team,severity_tier,customer_impact,runbook_hint
+DB_CONNECTION_TIMEOUT,platform-db-team,tier1,注文確定および在庫引当が失敗します,RDS接続数上限と直近のスロークエリを確認してください
+PAY_GW_503,payment-sre-team,tier1,クレジットカード決済が完了できません,外部決済ゲートウェイの障害情報とリトライ状況を確認してください
+SHP_503,logistics-ops-team,tier2,配送伝票の自動連携が遅延します(注文自体は受付済),配送キャリアAPIの応答状況を確認し夜間再連携キューを確認してください
+SHP_AUTH_401,logistics-ops-team,tier1,すべての配送連携が停止しています,配送APIトークンの有効期限とSecrets設定を確認してください
+DISK_USAGE_HIGH,infra-core-team,tier2,放置するとログ書き込み不能によりプロセスが停止します,/var/log配下の肥大化ファイルとローテーション設定を確認してください
+S3_WRITE_DENIED,data-platform-team,tier2,日次売上レポートCSVが出力されません,Lambda実行IAMロールのs3:PutObject権限とバケットポリシーを確認してください
+INVENTORY_SYNC_FAIL,inventory-app-team,tier1,実在庫と画面表示在庫に乖離が発生します,在庫ワーカーのデッドレターキュー(DLQ)滞留件数を確認してください

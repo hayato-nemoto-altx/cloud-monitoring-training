@@ -1,0 +1,3 @@
+2026-11-15T05:10:12Z [ERROR] svc=shipping-gateway env=prod host=prod-ship-01 carrier=FASTEXPRESS code=SHP_503 latency=4520ms msg="Carrier API upstream timeout"
+2026-11-15T05:11:03Z [WARN] svc=shipping-gateway env=prod host=prod-ship-02 carrier=NEXTCARGO code=SHP_SLOW latency=2150ms msg="Carrier API slow response"
+2026-11-15T05:12:44Z [INFO] svc=shipping-gateway env=prod host=prod-ship-01 carrier=FASTEXPRESS code=OK latency=180ms msg="Shipment label created"

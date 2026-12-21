@@ -1,0 +1,19 @@
+{
+  "resources": {
+    "datadog_monitor.novamart_error_monitor": {
+      "name": "[NovaMart][prod] {{service.name}} ({{host.name}}) 確定エラー監視 [IaC]",
+      "type": "log alert",
+      "query": "logs(\"source:(novamart-app OR novamart-legacy) env:prod status:error -@error_code:(VALIDATION_ERROR OR COUPON_EXPIRED OR CARD_DECLINED_BY_USER) -@retry.is_final_attempt:false\").index(\"*\").rollup(\"count\").by(\"service,host\").last(\"5m\") >= 99",
+      "critical": 99,
+      "warning": 1,
+      "_gui_modified_note": "先週末の臨時データ移行作業中、担当者がアラート抑止のためにDowntimeを使わず直接モニターの閾値を 3 -> 99 に書き換えて放置していました！"
+    },
+    "datadog_monitor.payment_latency_monitor": {
+      "name": "[NovaMart][prod] payment-service 外部決済応答遅延監視 [IaC]",
+      "type": "log alert",
+      "query": "logs(\"source:novamart-app env:prod service:payment-service @latency_ms:>3000\").index(\"*\").rollup(\"count\").by(\"host\").last(\"5m\") >= 3",
+      "critical": 3,
+      "warning": 1
+    }
+  }
+}

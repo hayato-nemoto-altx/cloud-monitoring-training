@@ -1,0 +1,20 @@
+{
+  "resources": {
+    "datadog_monitor.novamart_error_monitor": {
+      "name": "[NovaMart][stg] {{service.name}} ({{host.name}}) 確定エラー監視 [IaC] (一時テスト中あとで戻す)",
+      "type": "log alert",
+      "query": "logs(\"source:(novamart-app OR novamart-legacy) env:stg status:error -@error_code:(VALIDATION_ERROR OR COUPON_EXPIRED OR CARD_DECLINED_BY_USER) -@retry.is_final_attempt:false\").index(\"*\").rollup(\"count\").by(\"service,host\").last(\"5m\") >= 20",
+      "critical": 20,
+      "warning": 2,
+      "_gui_modified_note": "昨日負荷テスト中に誰かがWeb画面から閾値を 5 -> 20 に緩め、タイトルにメモを書き足したまま戻し忘れています（処方箋A：コード正で巻き戻すべきケース）"
+    },
+    "datadog_monitor.payment_latency_monitor": {
+      "name": "[NovaMart][stg] payment-service 外部決済応答遅延監視 [IaC]",
+      "type": "log alert",
+      "query": "logs(\"source:novamart-app env:stg service:payment-service @latency_ms:>3000\").index(\"*\").rollup(\"count\").by(\"host\").last(\"5m\") >= 4",
+      "critical": 4,
+      "warning": 2,
+      "_gui_modified_note": "決済SREチームと合意のうえ、夜間誤報対策として閾値を critical=4, warning=2 へWeb画面上で緊急調整した履歴あり（処方箋B：コード側へ正式採用すべきケース）"
+    }
+  }
+}
