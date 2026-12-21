@@ -1,0 +1,18 @@
+{
+  "project": "novamart-platform",
+  "updated_at": "2026-04-01",
+  "services": [
+    {
+      "service": "web-frontend",
+      "description": "NovaMart Webストア画面",
+      "platform": "aws.ecs",
+      "alert_channel": "#alert-novamart-web"
+    },
+    {
+      "service": "order-api",
+      "description": "注文受付・カート処理API",
+      "platform": "aws.ecs",
+      "alert_channel": "#alert-novamart-order"
+    }
+  ]
+}

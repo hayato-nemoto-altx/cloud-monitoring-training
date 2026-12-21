@@ -1,0 +1,11 @@
+{
+  "monitor_name": "在庫ワーカー CPU使用率監視",
+  "service": "inventory-worker",
+  "env": "prod",
+  "metric_name": "cpu_usage_percent",
+  "window_minutes": 1,
+  "warning_threshold": 70.0,
+  "critical_threshold": 80.0,
+  "recovery_margin": 5.0,
+  "notify_channel": "#alert-novamart-infra"
+}
