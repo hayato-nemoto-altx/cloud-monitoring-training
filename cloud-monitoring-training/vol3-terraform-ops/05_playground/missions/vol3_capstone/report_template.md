@@ -10,7 +10,6 @@
 - **新規作成したファイル**：`terraform_ops/monitors_inventory.tf`
 - **`monitors.tf` 1ファイルに追記せずファイルを分割したメリット**：
   - 
-- **静的セキュリティ＆HCL検査（`inspect_hcl_and_security.py`）の結果**：（パス / 要修正）
 
 ---
 
@@ -25,8 +24,7 @@
 
 ---
 
-## 3. セキュリティ＆リリース前セルフチェック確認（タスク3）
+## 3. 静的リンター・機密除外の確認結果（タスク3）
 
-- [ ] `.tf` および `.tfvars` 内に `DD_API_KEY` / `DD_APP_KEY` や個人メールアドレスを1文字も書いていない
-- [ ] `git status` で `.env`、`.terraform/`、`*.tfstate` が追跡対象に含まれていないことを確認した
-- [ ] `plan` 出力において意図しない既存モニターの `destroy`（削除）が `0` 件であることを確認した
+- **`inspect_hcl_and_security.py` の実行結果**：（エラー 0 件でパス確認済）
+- **`git status` および PR `Files changed` での機密除外確認**：（`.env` / `.tfstate` / キー直書きなしを確認済）
