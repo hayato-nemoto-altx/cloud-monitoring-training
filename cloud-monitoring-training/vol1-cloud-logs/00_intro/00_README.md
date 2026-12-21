@@ -22,14 +22,12 @@
 
 この教材では、イメージが湧きやすいように架空のオンラインショッピングサイト **「NovaMart」** のシステムを題材にします。
 
-```text
-[ユーザー] ──▶ web-frontend（画面）
-                  ├──▶ order-api（注文受付API）
-                  ├──▶ payment-service（決済連携サービス / AWS Lambda）
-                  └──▶ inventory-worker（在庫管理ワーカー / Amazon EC2）
-                           │
-                  sales-report-batch（日次売上集計バッチ / AWS Lambda）
-```
+    [ユーザー] ──▶ web-frontend（画面）
+                      ├──▶ order-api（注文受付API）
+                      ├──▶ payment-service（決済連携サービス / AWS Lambda）
+                      └──▶ inventory-worker（在庫管理ワーカー / Amazon EC2）
+                               │
+                      sales-report-batch（日次売上集計バッチ / AWS Lambda）
 
 環境（`env`）は3つに分かれています。
 - `dev`：開発者が自由に実験する開発環境
@@ -53,4 +51,4 @@
 
 この教材はリポジトリ全体のサブフォルダ **`vol1-cloud-logs/`** に配置されています。
 - ハンズオン中のコマンド（`cp 05_playground/...` や `python3 05_playground/...`）を実行するときは、必ずターミナルで **`cd vol1-cloud-logs`** に移動した状態で実行してください。
-- Gitリポジトリ自体の初期化（`git init`）は親フォルダ `cloud-monitoring-training/` で行うため、**`vol1-cloud-logs/` の中では `git init` を実行しないでください**（詳しい全体運用手順は `[../../docs/03_monorepo_study_guide.md](../../docs/03_monorepo_study_guide.md)` および `[../../docs/04_admin_and_mentor_guide.md](../../docs/04_admin_and_mentor_guide.md)` を参照してください）。
+- Gitリポジトリ自体の初期化（`git init`）は親フォルダ `cloud-monitoring-training/` で行うため、**`vol1-cloud-logs/` の中では `git init` を実行しないでください**（詳しい全体運用手順は `[../../docs/03_monorepo_study_guide.md](../../docs/03_monorepo_study_guide.md)` を参照してください）。
