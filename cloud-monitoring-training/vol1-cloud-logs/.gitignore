@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets & Terraform (Vol.2-3 準備)
+*.tfvars
+!*.tfvars.example
+.terraform/
+*.tfstate
+*.tfstate.*
+.env
+
+# Temporary test outputs
+/tmp_out/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
