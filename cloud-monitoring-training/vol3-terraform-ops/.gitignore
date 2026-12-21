@@ -1,0 +1,21 @@
+# Terraform runtime & local state files (NEVER commit!)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Secrets & Environment variables (NEVER commit!)
+.env
+.env.*
+!.env.example
+*secret*.tfvars
+
+# Temporary outputs & offline snapshots generated during exercises
+tmp_out/
+**/tmp_out/
+**/states/
+
+# Python
+__pycache__/
+*.py[cod]
