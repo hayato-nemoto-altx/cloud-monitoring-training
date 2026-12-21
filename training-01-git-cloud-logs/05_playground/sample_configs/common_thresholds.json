@@ -1,0 +1,7 @@
+{
+  "rule_name": "NovaMart 共通サーバーリソース監視",
+  "target_env": "prod",
+  "cpu_warning_percent": 75,
+  "cpu_critical_percent": 85,
+  "notify_channel": "#alert-novamart-infra"
+}

@@ -1,0 +1,16 @@
+{
+  "monitor_name": "注文API 本番障害監視（ピンポイント指定版）",
+  "service": "order-api",
+  "env": "prod",
+  "levels": [
+    "error"
+  ],
+  "only_final_failure": true,
+  "include_error_codes": [
+    "DB_DEADLOCK"
+  ],
+  "exclude_error_codes": [],
+  "notify_channel": "#alert-novamart-order",
+  "title_template": "[CRITICAL][{{env}}] {{service}} 注文処理エラー",
+  "body_template": "時刻: {{timestamp}} / ホスト: {{host}} / 詳細: {{message}}"
+}
