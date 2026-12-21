@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Terraform & Secrets (Vol.2 - Vol.4)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+!*.tfvars.example
+!**/envs/*.tfvars
+*secret*.tfvars
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+.env
+.env.*
+!.env.example
+
+# Snowflake / SnowSQL keys & local configs (NEVER commit!)
+*.p8
+*.pem
+*.key
+snowsql_config
+**/snowsql_config
+.snowsql/
+
+# Local Airflow & Offline SQLite runtime (Vol.4)
+**/airflow/logs/
+**/airflow/airflow.db
+**/airflow/airflow.cfg
+**/airflow/webserver_config.py
+**/airflow/standalone_admin_password.txt
+*.sqlite
+*.sqlite3
+
+# Temporary test outputs
+tmp_out/
+**/tmp_out/
+**/states/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
